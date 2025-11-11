@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>下载浏览器</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <script src="/static/jquery.min.js"></script>
+</head>
+
+<body>
+  <div style="width: 960px; margin: 100px auto;">
+    <h1>Hi~,您的浏览器版本过低</h1>
+    <div style="margin-bottom: 50px;">建议您对浏览器进行升级，以便获得更好的使用体验。</div>
+    <div style="margin-bottom: 50px;">推荐以下浏览器和版本</div>
+    <div style="text-align: center;">
+      <a
+        id="edge"
+        style="display: inline-block; margin-right: 50px;"
+      >
+        <img alt="IE Edge" src="/static/img/IE.png">
+        <div>IE Edge</div>
+      </a>
+      <a
+        id="chrome"
+        style="display: inline-block;"
+      >
+        <img alt="Google Chrome" src="/static/img/Google.png">
+        <div>Google Chrome</div>
+      </a>
+    </div>
+    <div id="errs" style="color: red;"></div>
+  </div>
+  <script type="text/javascript">
+    $.ajax('/api/platform/download/browser').success(function(res) {
+      if (res && res.err === '') {
+        var dat = res.dat || {};
+        var edge = dat.edge;
+        var chrome = dat.chrome;
+        var edgeEle = document.getElementById('edge');
+        var chromeEle = document.getElementById('chrome');
+        edgeEle.setAttribute('href', edge);
+        chromeEle.setAttribute('href', chrome);
+      } else {
+        var errsEle = document.getElementById('errs');
+        var textNode = document.createTextNode(res.err);
+        errsEle.appendChild(textNode);
+      }
+    }).fail(function() {
+      var errsEle = document.getElementById('errs');
+      var textNode = document.createTextNode('获取浏览器下载地址失败！');
+      errsEle.appendChild(textNode);
+    });
+  </script>
+</body>
+
+</html>

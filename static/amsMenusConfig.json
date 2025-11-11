@@ -1,0 +1,44 @@
+{
+	"name": "ams",
+	"path": "ams",
+	"icon": "#iconzichanguanlixitongicon",
+	"children": [{
+		"name": "hosts",
+		"path": "hosts",
+    "icon": "#iconzhujishebeiicon",
+		"children": [{
+			"name": "management",
+      "path": "management",
+      "permissionPoint": "ams_host_mgr_menu"
+		}, {
+			"name": "extend",
+      "path": "extend",
+      "permissionPoint": "ams_host_extra"
+		}, {
+			"name": "search",
+      "path": "search",
+      "permissionPoint": "ams_host_search"
+		}]
+	}, {
+		"name": "shortcuts",
+		"type": "group",
+		"path": "",
+		"icon": "",
+		"children": [{
+			"name": "rdb",
+      "path": "rdb",
+      "isAbsolutePath": true,
+			"icon": "#iconyonghuziyuanzhongxinicon"
+    }, {
+			"name": "job",
+      "path": "job",
+      "isAbsolutePath": true,
+			"icon": "#iconrenwuzhongxinicon"
+    }, {
+			"name": "mon",
+      "path": "mon",
+      "isAbsolutePath": true,
+			"icon": "#iconjiankonggaojingxitongicon"
+    }]
+  }]
+}

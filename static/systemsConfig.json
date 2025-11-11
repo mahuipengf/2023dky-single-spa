@@ -1,0 +1,103 @@
+
+[{
+	"ident": "rdb",
+	"development": {
+		"publicPath": "http://localhost:8001/rdb/",
+		"index": "http://localhost:8001/rdb/manifest.json"
+	},
+	"production": {
+		"publicPath": "/rdb/",
+		"index": "/rdb/manifest.json"
+	}
+}, {
+	"ident": "ams",
+	"development": {
+		"publicPath": "http://localhost:8002/ams/",
+		"index": "http://localhost:8002/ams/manifest.json"
+	},
+	"production": {
+		"publicPath": "/ams/",
+		"index": "/ams/manifest.json"
+	}
+}, {
+	"ident": "job",
+	"development": {
+		"publicPath": "http://localhost:8003/job/",
+		"index": "http://localhost:8003/job/manifest.json"
+	},
+	"production": {
+		"publicPath": "/job/",
+		"index": "/job/manifest.json"
+	}
+}, {
+	"ident": "mon",
+	"development": {
+		"publicPath": "http://localhost:8004/mon/",
+		"index": "http://localhost:8004/mon/manifest.json"
+	},
+	"production": {
+		"publicPath": "/mon/",
+		"index": "/mon/manifest.json"
+	}
+}, {
+	"ident": "crds",
+	"development": {
+		"publicPath": "http://localhost:9600/crds/",
+		"index": "http://localhost:9600/crds/index.html"
+	},
+	"production": {
+		"publicPath": "/mon/",
+		"index": "/mon/manifest.json"
+	}
+}, {
+	"ident": "dstor",
+	"development": {
+		"publicPath": "http://localhost:9100/dstor/",
+		"index": "http://localhost:9100/dstor/index.html"
+	},
+	"production": {
+		"publicPath": "/mon/",
+		"index": "/mon/manifest.json"
+	}
+},{
+	"ident": "tsdb",
+	"development": {
+		"publicPath": "http://localhost:8700/tsdb/",
+		"index": "http://localhost:8700/tsdb/index.html"
+	},
+	"production": {
+		"publicPath": "/tsdb/",
+		"index": "/tsdb/manifest.json"
+	}
+},{
+	"ident": "mis",
+	"development": {
+		"publicPath": "http://localhost:8600/mis/",
+		"index": "http://localhost:8600/mis/index.html"
+	},
+	"production": {
+		"publicPath": "/mis/",
+		"index": "/mis/manifest.json"
+	}
+}
+,{
+	"ident": "gyt",
+	"development": {
+		"publicPath": "http://localhost:3000/gyt/",
+		"index": "http://localhost:3000/gyt/manifest.json"
+	},
+	"production": {
+		"publicPath": "/gyt/",
+		"index": "/gyt/manifest.json"
+	}
+},{
+	"ident": "app",
+	"development": {
+		"publicPath": "http://localhost:3001/app/",
+		"index": "http://localhost:3001/app/manifest.json"
+	},
+	"production": {
+		"publicPath": "/app/",
+		"index": "/app/manifest.json"
+	}
+}]

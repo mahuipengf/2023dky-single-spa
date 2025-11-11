@@ -1,0 +1,95 @@
+{
+	"name": "mon",
+	"path": "mon",
+	"icon": "#iconjiankonggaojingxitongicon",
+	"children": [
+		{
+			"name": "dashboard",
+			"path": "",
+			"icon": "#iconjiankongkantuicon",
+			"children": [
+				{
+					"name": "realTime",
+					"path": "dashboard"
+				},
+				{
+					"name": "screen",
+					"path": "screen"
+				},
+				{
+					"name": "srm",
+					"path": "srm"
+				}
+			]
+		},
+		{
+			"name": "collect",
+			"path": "collect",
+			"icon": "#iconwangluojiankongicon",
+			"children": [
+				{
+					"name": "port",
+					"path": "port",
+		"mapping": {
+						 "/collect/add/port" : "/collect/port"
+					 }
+				},
+				{
+					"name": "proc",
+					"path": "proc",
+					 "mapping": {
+				"/collect/add/proc" : "/collect/proc"
+					 }
+				},
+				{
+					"name": "plugin",
+					"path": "plugin",
+					"mapping": {
+						"/collect/add/plugin" : "/collect/plugin"
+					}
+				},
+				{
+					"name": "log",
+					"path": "log",
+					"mapping": {
+						 "/collect/add/log" : "/collect/log"
+					}
+				}
+			]
+		},
+		{
+			"name": "strategy",
+			"path": "",
+			"icon": "#iconcelvepeizhiicon",
+			"children": [
+				{
+					"name": "strategy",
+					"path": "strategy"
+				},
+				{
+					"name": "silence",
+					"path": "silence"
+				},
+				{
+					"name": "aggrStra",
+					"path": "aggr-stra"
+				}
+			]
+		},
+		{
+			"name": "history",
+			"path": "history",
+			"icon": "#iconbaojingfuwu",
+			"children": [
+				{
+					"name": "cur",
+					"path": "cur"
+				},
+				{
+					"name": "all",
+					"path": "all"
+				}
+			]
+		}
+	]
+}

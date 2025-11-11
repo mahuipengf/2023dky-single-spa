@@ -1,0 +1,221 @@
+import React, { Component } from 'react';
+import {
+  Link, matchPath, withRouter, RouteComponentProps,
+} from 'react-router-dom';
+import { FormattedMessage, injectIntl, WrappedComponentProps} from 'react-intl';
+import queryString from 'query-string';
+import { Menu } from 'antd';
+import _ from 'lodash';
+import * as utils from './utils';
+import { prefixCls } from './config';
+import { MenuConfItem } from '../interface';
+
+interface Props {
+  systemName: string,
+  systemNameChn: string,
+  isroot?: boolean,
+  className?: string,
+  menuMode?: 'vertical' | 'vertical-left' | 'vertical-right' | 'horizontal' | 'inline' | undefined,
+  menuTheme?: 'dark' | 'light' | undefined,
+  menuStyle?: React.CSSProperties,
+  menuConf?: MenuConfItem[],
+  collapsed: boolean,
+  permissionPoints: any,
+}
+
+const { Item: MenuItem, Divider: MenuDivider, SubMenu, ItemGroup } = Menu;
+
+class LayoutMenu extends Component<Props & RouteComponentProps & WrappedComponentProps> {
+  static defaultProps: any = {
+    menuMode: 'inline',
+    menuTheme: 'light',
+    menuStyle: undefined,
+    menuConf: [], // TODO
+  };
+
+  defaultOpenKeys: string[] = [];
+
+  selectedKeys: string[] = [];
+
+  componentWillReceiveProps() {
+    this.selectedKeys = [];
+  }
+
+  getNavMenuItems(navs: MenuConfItem[], prefix: string) {
+    const { location, collapsed, permissionPoints, isroot } = this.props;
+    const permissionPointsArr = Object.keys(permissionPoints)
+    const permissionedNavs = _.filter(navs, (nav) => {
+      if (!isroot && nav.rootVisible) {
+        return false;
+      }
+      if (!isroot && nav.permissionPoint && _.isString(nav.permissionPoint)) {
+        return _.includes(permissionPointsArr, nav.permissionPoint);
+      }
+      if (!isroot && nav.permissionPoint && _.isArray(nav.permissionPoint)) {
+        return _.some(nav.permissionPoint, (item) => {
+          return _.includes(permissionPointsArr, item);
+        });
+      }
+
+      if(!isroot && !nav.permissionPoint && nav.children && nav.children.length > 0){
+        let haveChild = nav.children.filter(item =>{
+          if(!item.permissionPoint){
+            return true
+          }else if(_.isString(item.permissionPoint)){
+            return _.includes(permissionPointsArr, item.permissionPoint);
+          }else if(_.isArray(item.permissionPoint)){
+            return _.some(item.permissionPoint, (i) => {
+              return _.includes(permissionPointsArr, i);
+            });
+          }
+        })
+        return haveChild.length>0
+      }
+      return true;
+    });
+
+    return _.map(permissionedNavs, (nav, index) => {
+      if (nav.divider) {
+        return <MenuDivider key={index} />;
+      }
+
+      const icon = nav.icon ?
+        <svg className={`${prefixCls}-layout-menus-icon`} aria-hidden="true">
+          <use xlinkHref={nav.icon}></use>
+        </svg> : null;
+
+      const linkProps = {} as { target: string, href: string, to: { pathname?: string, search?: string } };
+      let link;
+
+      if (_.isArray(nav.children) && utils.hasRealChildren(nav.children)) {
+        const menuKey = nav.name;
+        if (this.isActive(nav.to)) {
+          this.defaultOpenKeys = _.union(this.defaultOpenKeys, [menuKey]) as any;
+        }
+
+        if (nav.type === 'group') {
+          return (
+            <ItemGroup
+              key={menuKey as any}
+              title={
+                collapsed ? '/' : this.props.intl.formatMessage({ id: `${prefix}.${nav.name}` })
+              }
+            >
+              {this.getNavMenuItems(nav.children, `${prefix}.${nav.name}`)}
+            </ItemGroup>
+          );
+        }
+
+        return (
+          <SubMenu
+            key={menuKey as any}
+            title={(
+              <>
+                {icon}
+                <span className="menu-name">{<FormattedMessage id={`${prefix}.${nav.name}`} />}</span>
+              </>
+            )}
+          >
+            {this.getNavMenuItems(nav.children, `${prefix}.${nav.name}`)}
+          </SubMenu>
+        );
+      }
+
+      if (nav.target) {
+        linkProps.target = nav.target;
+      }
+
+      if (
+        nav.to
+        && (
+          utils.isAbsolutePath(nav.to)
+          || nav.isAbsolutePath
+        )
+      ) {
+        linkProps.href = nav.to;
+        link = (
+          <a {...linkProps}>
+            {icon}
+            <span className="menu-name">{<FormattedMessage id={`${prefix}.${nav.name}`} />}</span>
+          </a>
+        );
+      } else {
+        if (nav.to && this.isActive(nav.to)) this.selectedKeys = [nav.to];
+        // 没有匹配到一级路径，判断是否是子路径高亮
+        if(!this.selectedKeys.length) {
+          let mapPath = this.isMappingActive(nav.mapping)
+            mapPath && (this.selectedKeys = [mapPath])
+        }
+
+        linkProps.to = {
+          pathname: nav.to,
+        };
+
+        if (_.isFunction(nav.getQuery)) {
+          const query = nav.getQuery(queryString.parse(location.search));
+          linkProps.to.search = queryString.stringify(query);
+        }
+
+        link = (
+          <Link to={linkProps.to}>
+            {icon}
+            <span className="menu-name">{<FormattedMessage id={`${prefix}.${nav.name}`} />}</span>
+          </Link>
+        );
+      }
+
+      return (
+        <MenuItem
+          key={nav.to}
+        >
+          {link}
+        </MenuItem>
+      );
+    });
+  }
+
+  isActive(path?: string) {
+    const { location } = this.props;
+    return !!matchPath(location.pathname, { path });
+  }
+  // 处理下级路由高亮问题
+  isMappingActive(mapping = {}) {
+    const { location } = this.props;
+    let target = ''
+      Object.keys(mapping).map(key => {
+        if(!!matchPath(location.pathname, key)) {
+          target = mapping[key]
+        }
+      })
+      return target
+  }
+
+
+    render() {
+    const {
+      menuMode,
+      menuTheme,
+      menuStyle,
+      location,
+    } = this.props;
+    const { menuConf, className, systemName, collapsed } = this.props;
+    const realMenuConf = _.isFunction(menuConf) ? menuConf(location) : menuConf;
+    const normalizedMenuConf = utils.normalizeMenuConf(realMenuConf);
+    const menus = this.getNavMenuItems(normalizedMenuConf, `menu.${systemName}`);
+
+    return (
+      <Menu
+        defaultOpenKeys={collapsed ? [] : this.defaultOpenKeys}
+        selectedKeys={this.selectedKeys}
+        theme={menuTheme}
+        mode={menuMode}
+        style={menuStyle}
+        className={className}
+      >
+        {menus}
+      </Menu>
+    );
+  }
+}
+
+export default injectIntl(withRouter(LayoutMenu));
